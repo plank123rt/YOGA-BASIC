@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Movement Ritual — 10 Home Exercises</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400&display=swap');
+
+:root {
+  --sage: #7A9E7E;
+  --deep: #1A2A1C;
+  --cream: #F8F4EE;
+  --gold: #C9A84C;
+  --terra: #C4714A;
+  --mist: #E8EDE8;
+  --txt: #2E3D2F;
+  --ltxt: #6B7F6C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--txt);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 20px}
+.hc{position:absolute;border-radius:50%;background:var(--sage);animation:hcpulse 8s ease-in-out infinite}
+.hc:nth-child(1){width:600px;height:600px;top:-100px;right:-150px;opacity:.05;animation-delay:0s}
+.hc:nth-child(2){width:400px;height:400px;bottom:-80px;left:-100px;opacity:.04;animation-delay:3s}
+@keyframes hcpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp 1s .3s forwards}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,100px);font-weight:300;color:var(--cream);text-align:center;line-height:1.05;opacity:0;animation:fadeUp 1s .5s forwards}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.hero p{margin-top:24px;font-size:16px;color:#8a9e8b;text-align:center;max-width:480px;line-height:1.7;opacity:0;animation:fadeUp 1s .8s forwards}
+.scrollhint{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.2s forwards}
+.scrollhint span{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;color:#4a5e4b;text-transform:uppercase}
+.scrollline{width:1px;height:60px;background:linear-gradient(to bottom,var(--sage),transparent);animation:scr 2s ease-in-out infinite}
+@keyframes scr{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* QUOTE */
+.quote{background:var(--mist);padding:60px 40px;text-align:center}
+.quote p{max-width:680px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.5vw,26px);font-style:italic;color:var(--ltxt);line-height:1.7}
+
+/* SECTION */
+.sec{padding:80px 20px;max-width:1100px;margin:0 auto}
+.sec-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:14px}
+.sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:300;text-align:center;color:var(--deep);margin-bottom:80px}
+
+/* CARDS */
+.card{display:grid;grid-template-columns:1fr 1fr;margin-bottom:90px;border-radius:4px;overflow:hidden;box-shadow:0 2px 40px rgba(26,42,28,.07);opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.card.vis{opacity:1;transform:translateY(0)}
+.card:nth-child(even){direction:rtl}
+.card:nth-child(even)>*{direction:ltr}
+
+/* POSE PANEL */
+.pp{background:var(--deep);display:flex;align-items:center;justify-content:center;min-height:420px;padding:40px;position:relative;overflow:hidden}
+.pp svg{max-width:230px;width:100%}
+.pnum{position:absolute;top:22px;left:26px;font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.15em}
+
+/* INFO PANEL */
+.ip{background:#fff;padding:46px 42px;display:flex;flex-direction:column;justify-content:center}
+.pname{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--deep);margin-bottom:4px}
+.psans{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--sage);margin-bottom:18px}
+.blabel{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--ltxt);margin-bottom:9px;margin-top:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{background:var(--mist);color:var(--txt);font-size:12px;padding:4px 12px;border-radius:20px}
+.tag.p{background:var(--sage);color:#fff}
+.desc{font-size:14px;line-height:1.8;color:#4a5e4b;margin-bottom:16px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:9px}
+.steps li{display:flex;gap:13px;align-items:flex-start;font-size:13.5px;line-height:1.65;color:var(--txt)}
+.sn{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--mist);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:9px;color:var(--sage);margin-top:2px}
+.jbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--mist)}
+.jl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ltxt);white-space:nowrap;margin-right:2px}
+.jn{font-size:12px;color:var(--terra);padding:3px 10px;border:1px solid rgba(196,113,74,.3);border-radius:12px}
+
+/* FOOTER */
+footer{background:var(--deep);color:#4a5e4b;text-align:center;padding:60px 20px}
+footer p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:#8a9e8b;margin-bottom:14px}
+footer small{font-size:11px;font-family:'Space Mono',monospace;letter-spacing:.1em}
+
+@media(max-width:768px){
+  .card{grid-template-columns:1fr}
+  .card:nth-child(even){direction:ltr}
+  .pp{min-height:280px}
+  .ip{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hc"></div><div class="hc"></div>
+  <div class="eyebrow">Daily Movement Ritual</div>
+  <h1>Move with<br><em>intention.</em></h1>
+  <p>Ten exercises you can do at home, every day — to open joints, calm the nervous system, and build lasting strength from the inside out.</p>
+  <div class="scrollhint"><span>Begin</span><div class="scrollline"></div></div>
+</section>
+
+<div class="quote"><p>"The body keeps the score — and it also keeps the solution. Every mindful movement is a conversation with your own physiology."</p></div>
+
+<section class="sec">
+  <div class="sec-label">Your Practice</div>
+  <h2>The Daily Ten</h2>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 1. MOUNTAIN POSE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">01 / 10</span>
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- floor glow -->
+        <ellipse cx="100" cy="285" rx="55" ry="7" fill="#7A9E7E" opacity="0.15"/>
+        <!-- crown aura pulsing -->
+        <circle cx="100" cy="52" r="30" fill="#C9A84C" opacity="0">
+          <animate attributeName="r" values="24;38;24" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.12;0" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <!-- head -->
+        <circle cx="100" cy="58" r="18" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cy" values="58;56;58" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </circle>
+        <!-- neck -->
+        <line x1="100" y1="76" x2="100" y2="94" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="y1" values="76;74;76" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="94;92;94" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- shoulders -->
+        <line x1="72" y1="108" x2="128" y2="108" stroke="#7A9E7E" stroke-width="5">
+          <animate attributeName="y1" values="108;106;108" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="108;106;108" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- arms -->
+        <line x1="72" y1="108" x2="62" y2="170" stroke="#7A9E7E" stroke-width="4" stroke-linecap="round">
+          <animate attributeName="y1" values="108;106;108" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <line x1="128" y1="108" x2="138" y2="170" stroke="#7A9E7E" stroke-width="4" stroke-linecap="round">
+          <animate attributeName="y1" values="108;106;108" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- torso -->
+        <line x1="100" y1="94" x2="100" y2="188" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y1" values="94;92;94" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- chest expansion ripple -->
+        <ellipse cx="100" cy="140" rx="10" ry="6" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0">
+          <animate attributeName="rx" values="10;32;10" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="ry" values="6;18;6" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.5;0" dur="4s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- legs -->
+        <line x1="100" y1="188" x2="88" y2="278" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <line x1="100" y1="188" x2="112" y2="278" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- feet -->
+        <line x1="88" y1="278" x2="76" y2="284" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <line x1="112" y1="278" x2="124" y2="284" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- rising energy spine -->
+        <line x1="100" y1="188" x2="100" y2="96" stroke="#C9A84C" stroke-width="2" opacity="0.4" stroke-dasharray="5 5">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.5s" repeatCount="indefinite"/>
+        </line>
+        <!-- crown dot -->
+        <circle cx="100" cy="38" r="3.5" fill="#C9A84C">
+          <animate attributeName="opacity" values="1;0.2;1" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="cy" values="38;36;38" dur="4s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Mountain Pose</div>
+      <div class="psans">Tadasana — The Foundation</div>
+      <p class="desc">Stand tall with feet hip-width apart, weight balanced evenly. Engage your thighs, lift your chest, and let arms rest naturally. Breathe deeply — the body learns stillness before it can learn movement.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Posture reset</span><span class="tag">Spine alignment</span><span class="tag">Nervous system calm</span><span class="tag">Body awareness</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Stand with feet hip-width, pressing all four corners of each foot into the floor.</li>
+        <li><span class="sn">2</span>Engage your quadriceps and gently lift your kneecaps without locking the knees.</li>
+        <li><span class="sn">3</span>Lengthen the tailbone down, lift the sternum up. Roll shoulders back and down.</li>
+        <li><span class="sn">4</span>Close your eyes. Breathe steadily for 8–10 deep, slow breaths — at least 60 seconds.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Ankles</span><span class="jn">Knees</span><span class="jn">Hips</span><span class="jn">Full Spine</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 2. CAT-COW -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">02 / 10</span>
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- floor -->
+        <ellipse cx="120" cy="188" rx="88" ry="7" fill="#7A9E7E" opacity="0.12"/>
+        <!-- left hand/wrist -->
+        <circle cx="42" cy="148" r="6" fill="#7A9E7E" opacity="0.6"/>
+        <!-- right knee -->
+        <circle cx="188" cy="148" r="6" fill="#7A9E7E" opacity="0.6"/>
+        <!-- left arm -->
+        <line x1="42" y1="148" x2="72" y2="100" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- right lower leg -->
+        <line x1="188" y1="148" x2="188" y2="185" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- right thigh -->
+        <line x1="188" y1="148" x2="162" y2="100" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- ANIMATED SPINE (arching / rounding) -->
+        <path fill="none" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="d"
+            values="M72,100 Q117,58 162,100;M72,100 Q117,118 162,100;M72,100 Q117,58 162,100"
+            dur="3s" repeatCount="indefinite" calcMode="spline"
+            keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </path>
+        <!-- traveling energy dot on spine -->
+        <circle r="5" fill="#C9A84C">
+          <animateMotion dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1">
+            <mpath>
+              <animateTransform attributeName="transform" type="translate"/>
+            </mpath>
+          </animateMotion>
+          <!-- fallback position bounce -->
+          <animate attributeName="cx" values="72;117;162;117;72" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="cy" values="100;64;100;116;100" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="opacity" values="0.9;1;0.9;1;0.9" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <!-- HEAD rising and falling with spine -->
+        <circle cx="58" cy="92" r="16" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cy" values="82;104;82" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </circle>
+        <!-- tail/hip end also moves -->
+        <circle cx="174" cy="94" r="5" fill="#7A9E7E" opacity="0.5">
+          <animate attributeName="cy" values="84;106;84" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </circle>
+        <!-- breath label -->
+        <text x="120" y="22" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#C9A84C" letter-spacing="2" opacity="0.8">
+          <animate attributeName="textContent" values="INHALE — COW;EXHALE — CAT" dur="3s" repeatCount="indefinite"/>
+          INHALE — COW
+        </text>
+        <!-- breathing indicator -->
+        <rect x="80" y="28" width="80" height="5" rx="2.5" fill="#2A3E2C"/>
+        <rect x="80" y="28" height="5" rx="2.5" fill="#C9A84C">
+          <animate attributeName="width" values="0;80;0" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </rect>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Cat–Cow Flow</div>
+      <div class="psans">Marjaryasana–Bitilasana</div>
+      <p class="desc">On all fours, arch and round your spine with the breath — inhale drops the belly (cow), exhale rounds the back (cat). This rhythmic movement hydrates the intervertebral discs and awakens the entire spine.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Spinal mobility</span><span class="tag">Disc hydration</span><span class="tag">Core awakening</span><span class="tag">Stress relief</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Come to hands and knees. Wrists under shoulders, knees under hips, spine neutral.</li>
+        <li><span class="sn">2</span>Inhale: drop the belly, lift the tailbone and chest. Gaze softly forward — Cow.</li>
+        <li><span class="sn">3</span>Exhale: round the back toward the ceiling, chin to chest, navel draws up — Cat.</li>
+        <li><span class="sn">4</span>Flow for 10–15 slow breath cycles. Let each round become a little freer.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Cervical Spine</span><span class="jn">Thoracic</span><span class="jn">Lumbar</span><span class="jn">Sacrum</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 3. CHILD'S POSE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">03 / 10</span>
+      <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="130" cy="170" rx="85" ry="7" fill="#7A9E7E" opacity="0.12"/>
+        <!-- extended arms on floor -->
+        <line x1="30" y1="118" x2="72" y2="108" stroke="#7A9E7E" stroke-width="4" stroke-linecap="round"/>
+        <line x1="190" y1="118" x2="148" y2="108" stroke="#7A9E7E" stroke-width="4" stroke-linecap="round"/>
+        <!-- TORSO breathing in/out -->
+        <path fill="none" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="d"
+            values="M72,108 Q110,90 148,108;M72,110 Q110,95 148,110;M72,108 Q110,90 148,108"
+            dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </path>
+        <!-- hips -->
+        <ellipse cx="165" cy="118" rx="20" ry="13" fill="#7A9E7E" opacity="0.35">
+          <animate attributeName="rx" values="20;22;20" dur="5s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- legs folded -->
+        <line x1="165" y1="124" x2="168" y2="155" stroke="#7A9E7E" stroke-width="8" stroke-linecap="round"/>
+        <!-- head resting, bobbing slightly -->
+        <circle cx="44" cy="112" r="15" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cy" values="112;115;112" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </circle>
+        <!-- back rib breathing waves -->
+        <path d="M85,96 Q110,86 135,96" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="3 3">
+          <animate attributeName="d" values="M85,96 Q110,86 135,96;M85,98 Q110,92 135,98;M85,96 Q110,86 135,96" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.6;0.15;0.6" dur="5s" repeatCount="indefinite"/>
+        </path>
+        <path d="M90,102 Q110,93 130,102" fill="none" stroke="#C9A84C" stroke-width="1" stroke-dasharray="2 3">
+          <animate attributeName="d" values="M90,102 Q110,93 130,102;M90,104 Q110,98 130,104;M90,102 Q110,93 130,102" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.4;0.1;0.4" dur="5s" repeatCount="indefinite" begin="0.3s"/>
+        </path>
+        <!-- calm glow under forehead -->
+        <circle cx="44" cy="116" r="12" fill="#C9A84C" opacity="0">
+          <animate attributeName="opacity" values="0;0.18;0" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="12;20;12" dur="5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Child's Pose</div>
+      <div class="psans">Balasana — The Rest</div>
+      <p class="desc">Kneel and fold forward, arms extended or by your sides, forehead resting on the mat. This is your home base during any practice. The back ribs visibly expand with each breath here — a tangible reminder that breathing is a full-body event.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Spinal decompression</span><span class="tag">Hip flexor release</span><span class="tag">Anxiety reduction</span><span class="tag">Lower back relief</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Kneel with big toes touching, sit back toward heels, knees wide or together.</li>
+        <li><span class="sn">2</span>Walk hands forward until forehead rests on the mat. Soften your shoulders completely.</li>
+        <li><span class="sn">3</span>Breathe into the back of the rib cage — feel the ribs expand sideways with each inhale.</li>
+        <li><span class="sn">4</span>Stay 1–3 minutes. Let gravity do all the work — there's nothing to force.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Hips</span><span class="jn">Knees</span><span class="jn">Shoulders</span><span class="jn">Lumbar</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 4. DOWNWARD DOG -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">04 / 10</span>
+      <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="208" rx="90" ry="7" fill="#7A9E7E" opacity="0.12"/>
+        <!-- HEEL PEDALING — left foot -->
+        <line x1="52" y1="168" x2="38" y2="200" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y2" values="200;185;200" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="x2" values="38;44;38" dur="2s" repeatCount="indefinite"/>
+        </line>
+        <!-- right foot pedaling opposite -->
+        <line x1="188" y1="168" x2="202" y2="200" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y2" values="185;200;185" dur="2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="x2" values="196;202;196" dur="2s" repeatCount="indefinite"/>
+        </line>
+        <!-- left arm -->
+        <line x1="52" y1="168" x2="78" y2="88" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- right arm -->
+        <line x1="188" y1="168" x2="162" y2="88" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- left back leg -->
+        <line x1="52" y1="168" x2="120" y2="82" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round"/>
+        <!-- right back leg -->
+        <line x1="188" y1="168" x2="120" y2="82" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round"/>
+        <!-- apex HIP GLOW -->
+        <circle cx="120" cy="82" r="14" fill="#C9A84C" opacity="0.1">
+          <animate attributeName="r" values="14;24;14" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <!-- head hanging between arms -->
+        <circle cx="100" cy="102" r="15" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cy" values="102;106;102" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </circle>
+        <!-- energy rising from floor to hips -->
+        <line x1="120" y1="168" x2="120" y2="86" stroke="#C9A84C" stroke-width="2" opacity="0.35" stroke-dasharray="5 5">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.2s" repeatCount="indefinite"/>
+        </line>
+        <!-- hamstring stretch glow -->
+        <line x1="52" y1="168" x2="120" y2="82" stroke="#C9A84C" stroke-width="2" opacity="0">
+          <animate attributeName="opacity" values="0;0.4;0" dur="4s" repeatCount="indefinite"/>
+        </line>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Downward-Facing Dog</div>
+      <div class="psans">Adho Mukha Svanasana</div>
+      <p class="desc">An inverted V with hands and feet on the floor, hips high. The animated heel pedaling mimics what actually happens in the pose — alternately bending each knee to release tight calves. A partial inversion that gives you a moment of lightness and enhanced circulation.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Full-body stretch</span><span class="tag">Hamstring lengthening</span><span class="tag">Upper body strength</span><span class="tag">Circulation boost</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>From all fours, tuck toes and press the floor away to lift hips high.</li>
+        <li><span class="sn">2</span>Straighten legs gradually — bent knees are fine. Head hangs freely between arms.</li>
+        <li><span class="sn">3</span>Spread fingers wide, press through all knuckles to protect the wrists.</li>
+        <li><span class="sn">4</span>Pedal the heels alternately for 4 cycles, then hold still for 5 full breaths.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Wrists</span><span class="jn">Shoulders</span><span class="jn">Hips</span><span class="jn">Hamstrings</span><span class="jn">Ankles</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 5. WARRIOR I -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">05 / 10</span>
+      <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="290" rx="65" ry="7" fill="#7A9E7E" opacity="0.12"/>
+        <!-- back foot flat -->
+        <line x1="62" y1="278" x2="46" y2="282" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- back leg straight -->
+        <line x1="100" y1="198" x2="62" y2="278" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- front shin -->
+        <line x1="128" y1="238" x2="132" y2="278" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y1" values="238;232;238" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- front thigh bent -->
+        <line x1="100" y1="198" x2="128" y2="238" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y2" values="238;232;238" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- front foot -->
+        <line x1="132" y1="278" x2="144" y2="282" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- torso rising and falling with breath -->
+        <line x1="100" y1="128" x2="100" y2="198" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y1" values="128;124;128" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- left arm raising -->
+        <line x1="100" y1="148" x2="76" y2="86" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="x2" values="76;78;76" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="86;80;86" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- right arm raising -->
+        <line x1="100" y1="148" x2="124" y2="86" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round">
+          <animate attributeName="x2" values="124;122;124" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="86;80;86" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- HANDS MEETING — expanding burst -->
+        <circle cx="100" cy="74" r="6" fill="#C9A84C" opacity="0.5">
+          <animate attributeName="r" values="6;14;6" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="cy" values="74;68;74" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <!-- head -->
+        <circle cx="100" cy="112" r="16" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cy" values="112;108;112" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </circle>
+        <!-- power energy vertical -->
+        <line x1="100" y1="195" x2="100" y2="130" stroke="#C9A84C" stroke-width="2" opacity="0.35" stroke-dasharray="5 5">
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1.5s" repeatCount="indefinite"/>
+        </line>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Warrior I</div>
+      <div class="psans">Virabhadrasana I — Power & Grace</div>
+      <p class="desc">A deep lunge with arms overhead and palms pressing together. Warrior I counteracts what sitting does to the body — it powerfully stretches the hip flexors (psoas) while simultaneously building leg and core strength. A complete pose in one shape.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Hip flexor opening</span><span class="tag">Leg strengthening</span><span class="tag">Chest expansion</span><span class="tag">Balance</span><span class="tag">Mental focus</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Step one foot forward into a wide lunge. Back heel turns in at 45°, back leg stays straight.</li>
+        <li><span class="sn">2</span>Bend the front knee to 90° — knee tracks over the ankle, not caving inward.</li>
+        <li><span class="sn">3</span>Square hips toward the front. Inhale and sweep arms overhead, palms pressing together.</li>
+        <li><span class="sn">4</span>Hold 5 breaths, switch sides. Each exhale, sink the back hip slightly lower.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Hip Flexors</span><span class="jn">Knees</span><span class="jn">Thoracic Spine</span><span class="jn">Shoulders</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 6. SEATED FORWARD FOLD -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">06 / 10</span>
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="140" cy="184" rx="82" ry="6" fill="#7A9E7E" opacity="0.12"/>
+        <!-- legs on floor -->
+        <line x1="58" y1="138" x2="206" y2="138" stroke="#7A9E7E" stroke-width="8" stroke-linecap="round"/>
+        <!-- hamstring glow pulse -->
+        <line x1="70" y1="140" x2="200" y2="140" stroke="#C9A84C" stroke-width="3" stroke-linecap="round" opacity="0">
+          <animate attributeName="opacity" values="0;0.6;0" dur="5s" repeatCount="indefinite" begin="2s"/>
+        </line>
+        <!-- feet -->
+        <ellipse cx="206" cy="136" rx="14" ry="7" fill="none" stroke="#7A9E7E" stroke-width="4"/>
+        <!-- TORSO folding forward over time -->
+        <line stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="x1" values="58;58;58" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="y1" values="138;138;138" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="58;90;58" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="y2" values="72;130;72" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </line>
+        <!-- LEFT ARM reaching -->
+        <line stroke="#7A9E7E" stroke-width="4" stroke-linecap="round">
+          <animate attributeName="x1" values="58;68;58" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="y1" values="96;135;96" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="x2" values="130;175;130" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="y2" values="128;136;128" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </line>
+        <!-- HEAD -->
+        <circle r="15" fill="none" stroke="#7A9E7E" stroke-width="4">
+          <animate attributeName="cx" values="58;80;58" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="cy" values="58;122;58" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </circle>
+        <!-- progress bar -->
+        <rect x="60" y="22" width="120" height="5" rx="2.5" fill="#2A3E2C"/>
+        <rect x="60" y="22" height="5" rx="2.5" fill="#7A9E7E">
+          <animate attributeName="width" values="0;120;0" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </rect>
+        <text x="120" y="14" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#C9A84C" letter-spacing="1">FOLD DEPTH</text>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Seated Forward Fold</div>
+      <div class="psans">Paschimottanasana</div>
+      <p class="desc">Sitting with legs extended, you hinge from the hips to fold forward — watch the animation fold and release on a loop. This deeply works the entire posterior chain from skull to heel. One of the most transformative long-hold stretches in the practice.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Hamstring lengthening</span><span class="tag">Lower back release</span><span class="tag">Sciatic nerve relief</span><span class="tag">Calming effect</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Sit with legs straight out. Flex feet toward you to engage the full back of the leg.</li>
+        <li><span class="sn">2</span>Inhale to lengthen the spine tall. On exhale, hinge from the hip crease — not the lower back.</li>
+        <li><span class="sn">3</span>Reach for shins, ankles, or feet. A bent-knee version is just as valid and effective.</li>
+        <li><span class="sn">4</span>Stay 1–2 minutes. Soften 1% more on every exhale. There is no destination.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Hip Joint</span><span class="jn">Hamstrings</span><span class="jn">Lumbar</span><span class="jn">Calves</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 7. BRIDGE POSE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">07 / 10</span>
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="188" rx="90" ry="7" fill="#7A9E7E" opacity="0.12"/>
+        <!-- ARMS flat -->
+        <line x1="50" y1="158" x2="22" y2="162" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <line x1="175" y1="158" x2="210" y2="162" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- feet on ground -->
+        <line x1="78" y1="175" x2="78" y2="185" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round"/>
+        <line x1="162" y1="175" x2="162" y2="185" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round"/>
+        <!-- SHINS fixed -->
+        <line x1="78" y1="148" x2="78" y2="175" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <line x1="162" y1="148" x2="162" y2="175" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- THIGHS lifting -->
+        <line x1="78" y1="148" x2="110" y2="115" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y2" values="115;102;115" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="x2" values="110;112;110" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <line x1="162" y1="148" x2="130" y2="115" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="y2" values="115;102;115" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="x2" values="130;128;130" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- TORSO lifting -->
+        <line x1="50" y1="158" x2="110" y2="115" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y2" values="115;102;115" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <line x1="175" y1="158" x2="130" y2="115" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y2" values="115;102;115" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- GLUTE/HIP glow at apex -->
+        <circle cx="120" cy="112" r="12" fill="#C9A84C" opacity="0.08">
+          <animate attributeName="cy" values="112;99;112" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="r" values="12;22;12" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.08;0.45;0.08" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <!-- head on ground -->
+        <circle cx="112" cy="162" r="15" fill="none" stroke="#7A9E7E" stroke-width="4"/>
+        <!-- spine arc glow -->
+        <path fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0" stroke-dasharray="4 4">
+          <animate attributeName="d" values="M50,158 Q120,115 175,158;M50,158 Q120,102 175,158;M50,158 Q120,115 175,158" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.5;0" dur="4s" repeatCount="indefinite" begin="1s"/>
+        </path>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Bridge Pose</div>
+      <div class="psans">Setu Bandha Sarvangasana</div>
+      <p class="desc">Lying on your back, press your hips toward the ceiling. Bridge is perhaps the most functional exercise in this sequence — it fires the glutes (your body's most powerful muscle group) while opening the hip flexors in the opposing direction, undoing hours of sitting in a single movement.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Glute activation</span><span class="tag">Hip flexor opening</span><span class="tag">Spine mobility</span><span class="tag">Lower back relief</span><span class="tag">Core strength</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Lie on your back, knees bent, feet flat and hip-width, heels near your sit bones.</li>
+        <li><span class="sn">2</span>Press arms and feet into the floor. Inhale and peel the spine off the mat from tailbone upward.</li>
+        <li><span class="sn">3</span>Squeeze glutes and inner thighs. Clasp hands underneath and roll shoulders together.</li>
+        <li><span class="sn">4</span>Hold 5–8 breaths. Lower slowly vertebra by vertebra on the exhale.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Hip Flexors</span><span class="jn">Glutes</span><span class="jn">Lumbar</span><span class="jn">Thoracic</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 8. SUPINE TWIST -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">08 / 10</span>
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="188" rx="88" ry="6" fill="#7A9E7E" opacity="0.12"/>
+        <!-- torso flat -->
+        <line x1="48" y1="108" x2="170" y2="108" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round"/>
+        <!-- arm left out -->
+        <line x1="48" y1="108" x2="18" y2="112" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- arm right out -->
+        <line x1="170" y1="108" x2="210" y2="112" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- head with gaze turning -->
+        <circle cx="48" cy="96" r="15" fill="none" stroke="#7A9E7E" stroke-width="4"/>
+        <!-- KNEE SWINGING across body - full oscillation -->
+        <line stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="x1" values="165;165;165" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y1" values="108;108;108" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="165;165;165" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="145;145;145" dur="4s" repeatCount="indefinite"/>
+        </line>
+        <!-- THIGH of twisted leg -->
+        <line stroke="#7A9E7E" stroke-width="6" stroke-linecap="round">
+          <animate attributeName="x1" values="165;165;165" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y1" values="145;145;145" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="x2" values="165;80;165" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="y2" values="145;148;145" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </line>
+        <!-- straight leg -->
+        <line x1="170" y1="108" x2="210" y2="155" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+        <!-- SPINE twist ripple -->
+        <line x1="80" y1="108" x2="160" y2="108" stroke="#C9A84C" stroke-width="2.5" opacity="0" stroke-dasharray="6 4">
+          <animate attributeName="opacity" values="0;0.7;0" dur="4s" repeatCount="indefinite" begin="1.5s"/>
+          <animate attributeName="stroke-dashoffset" values="0;-20" dur="1s" repeatCount="indefinite"/>
+        </line>
+        <!-- KNEE glow at landing -->
+        <circle cx="80" cy="148" r="0" fill="#C9A84C" opacity="0">
+          <animate attributeName="cx" values="165;80;165" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="cy" values="148;148;148" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="r" values="0;12;0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="opacity" values="0;0.5;0" dur="4s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Supine Spinal Twist</div>
+      <div class="psans">Supta Matsyendrasana</div>
+      <p class="desc">Lying on your back, one knee crosses the body while both shoulders stay flat. This rotation massages the intervertebral discs, stimulates the digestive organs, and releases the deep spinal rotators (multifidus, rotatores) that lock up under stress. You feel the release in real time.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Spinal rotation</span><span class="tag">Disc nourishment</span><span class="tag">IT band release</span><span class="tag">Digestive health</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Lie on your back. Draw the right knee to your chest, then guide it across your body to the left.</li>
+        <li><span class="sn">2</span>Extend the right arm out to the side. Gaze right. Keep both shoulders grounded.</li>
+        <li><span class="sn">3</span>Breathe into the space between the right shoulder blade and the mat. Stay 1–2 minutes.</li>
+        <li><span class="sn">4</span>Return to center, then switch sides. Notice the difference between left and right — it's always there.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Joints</span><span class="jn">Thoracic Spine</span><span class="jn">SI Joint</span><span class="jn">Piriformis</span><span class="jn">Hips</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 9. LEGS UP THE WALL -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp">
+      <span class="pnum">09 / 10</span>
+      <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- wall -->
+        <rect x="192" y="8" width="8" height="205" fill="#7A9E7E" opacity="0.18" rx="2"/>
+        <!-- floor line -->
+        <line x1="18" y1="195" x2="200" y2="195" stroke="#7A9E7E" stroke-width="1.5" opacity="0.2"/>
+        <ellipse cx="105" cy="196" rx="82" ry="6" fill="#7A9E7E" opacity="0.1"/>
+        <!-- torso on floor -->
+        <line x1="36" y1="152" x2="158" y2="152" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y1" values="152;150;152" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="152;150;152" dur="6s" repeatCount="indefinite"/>
+        </line>
+        <!-- arms wide -->
+        <line x1="36" y1="152" x2="14" y2="158" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <line x1="158" y1="152" x2="180" y2="158" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round"/>
+        <!-- LEFT LEG up wall -->
+        <line x1="158" y1="152" x2="186" y2="90" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y2" values="90;78;90" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- RIGHT LEG up wall (slight apart) -->
+        <line x1="152" y1="152" x2="182" y2="88" stroke="#7A9E7E" stroke-width="7" stroke-linecap="round">
+          <animate attributeName="y2" values="88;76;88" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+        </line>
+        <!-- BLOOD FLOW dots traveling up legs -->
+        <circle cx="168" cy="152" r="4" fill="#C9A84C" opacity="0.9">
+          <animate attributeName="cx" values="168;185;168" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="cy" values="152;52;152" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="opacity" values="0.9;0.1;0.9" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="155" cy="152" r="3" fill="#C9A84C" opacity="0.7">
+          <animate attributeName="cx" values="155;182;155" dur="3s" repeatCount="indefinite" begin="1.5s" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="cy" values="152;55;152" dur="3s" repeatCount="indefinite" begin="1.5s" calcMode="spline" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+          <animate attributeName="opacity" values="0.7;0.1;0.7" dur="3s" repeatCount="indefinite" begin="1.5s"/>
+        </circle>
+        <!-- head -->
+        <circle cx="36" cy="140" r="15" fill="none" stroke="#7A9E7E" stroke-width="4"/>
+        <!-- calm aura -->
+        <ellipse cx="100" cy="152" rx="60" ry="16" fill="#C9A84C" opacity="0">
+          <animate attributeName="rx" values="60;80;60" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.08;0" dur="6s" repeatCount="indefinite"/>
+        </ellipse>
+      </svg>
+    </div>
+    <div class="ip">
+      <div class="pname">Legs Up the Wall</div>
+      <div class="psans">Viparita Karani — The Inversion</div>
+      <p class="desc">Extend your legs vertically up a wall while lying on your back. This gentle inversion uses gravity in reverse — the animated dots show venous blood and lymph draining back from the legs toward the heart. After long periods of standing or exercise, this is genuinely restorative.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Circulation reset</span><span class="tag">Lymph drainage</span><span class="tag">Leg fatigue relief</span><span class="tag">Nervous system calm</span><span class="tag">Sleep preparation</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Sit sideways against a wall, then swing legs up as you lower your back to the floor.</li>
+        <li><span class="sn">2</span>Rest arms wide, palms up. Let every muscle become completely passive and heavy.</li>
+        <li><span class="sn">3</span>Close your eyes. There is zero effort required — the wall holds your legs entirely.</li>
+        <li><span class="sn">4</span>Stay 5–15 minutes. Ideal before sleep or after exercise. Exit by rolling to your side.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Systems</span><span class="jn">Venous Return</span><span class="jn">Lymph System</span><span class="jn">Lower Back</span><span class="jn">Parasympathetic</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- 10. SAVASANA -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="pp" style="background:#0d1a0f">
+      <span class="pnum">10 / 10</span>
+      <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- golden resting aura -->
+        <ellipse cx="120" cy="132" rx="88" ry="22" fill="#C9A84C" opacity="0">
+          <animate attributeName="rx" values="88;108;88" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0.1;0" dur="6s" repeatCount="indefinite"/>
+        </ellipse>
+        <!-- body breathing (very subtle scaleX) -->
+        <g>
+          <!-- torso -->
+          <line x1="42" y1="130" x2="195" y2="130" stroke="#7A9E7E" stroke-width="8" stroke-linecap="round">
+            <animate attributeName="y1" values="130;128;130" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+            <animate attributeName="y2" values="130;128;130" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          </line>
+          <!-- arms open at sides -->
+          <line x1="80" y1="130" x2="50" y2="155" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round">
+            <animate attributeName="y1" values="130;128;130" dur="6s" repeatCount="indefinite"/>
+          </line>
+          <line x1="160" y1="130" x2="195" y2="155" stroke="#7A9E7E" stroke-width="5" stroke-linecap="round">
+            <animate attributeName="y1" values="130;128;130" dur="6s" repeatCount="indefinite"/>
+          </line>
+          <!-- legs slight apart -->
+          <line x1="195" y1="130" x2="210" y2="175" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+          <line x1="190" y1="130" x2="200" y2="175" stroke="#7A9E7E" stroke-width="6" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="42" cy="118" r="16" fill="none" stroke="#7A9E7E" stroke-width="4">
+            <animate attributeName="cy" values="118;116;118" dur="6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- FLOATING RELEASE PARTICLES -->
+        <circle cx="80" cy="88" r="2.5" fill="#C9A84C">
+          <animate attributeName="cy" values="105;62;105" dur="4s" repeatCount="indefinite" begin="0s"/>
+          <animate attributeName="opacity" values="0;0.9;0" dur="4s" repeatCount="indefinite" begin="0s"/>
+        </circle>
+        <circle cx="120" cy="88" r="2" fill="#C9A84C">
+          <animate attributeName="cy" values="110;50;110" dur="5s" repeatCount="indefinite" begin="1s"/>
+          <animate attributeName="opacity" values="0;0.7;0" dur="5s" repeatCount="indefinite" begin="1s"/>
+        </circle>
+        <circle cx="155" cy="88" r="2.5" fill="#7A9E7E">
+          <animate attributeName="cy" values="108;55;108" dur="4.5s" repeatCount="indefinite" begin="2s"/>
+          <animate attributeName="opacity" values="0;0.8;0" dur="4.5s" repeatCount="indefinite" begin="2s"/>
+        </circle>
+        <circle cx="62" cy="88" r="1.5" fill="#C9A84C">
+          <animate attributeName="cy" values="112;65;112" dur="6s" repeatCount="indefinite" begin="0.5s"/>
+          <animate attributeName="opacity" values="0;0.6;0" dur="6s" repeatCount="indefinite" begin="0.5s"/>
+        </circle>
+        <circle cx="178" cy="88" r="2" fill="#7A9E7E">
+          <animate attributeName="cy" values="106;58;106" dur="5.5s" repeatCount="indefinite" begin="3s"/>
+          <animate attributeName="opacity" values="0;0.7;0" dur="5.5s" repeatCount="indefinite" begin="3s"/>
+        </circle>
+        <!-- chest rise indicator -->
+        <ellipse cx="120" cy="128" rx="0" ry="0" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0">
+          <animate attributeName="rx" values="0;45;0" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="ry" values="0;15;0" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0.05 0.55 0.95;0.45 0.05 0.55 0.95"/>
+          <animate attributeName="opacity" values="0;0.4;0" dur="6s" repeatCount="indefinite"/>
+        </ellipse>
+      </svg>
+    </div>
+    <div class="ip" style="background:#f0f4f0">
+      <div class="pname">Savasana</div>
+      <div class="psans">Corpse Pose — The Integration</div>
+      <p class="desc">Lie completely still, arms and legs slightly apart, palms up. Do nothing. This is not the easy pose — it is the most important. The nervous system requires stillness to absorb all the work just done. Skipping Savasana is like baking a cake and taking it out early. The particles rising are your tension, leaving.</p>
+      <div class="blabel">Positive Outcomes</div>
+      <div class="tags"><span class="tag p">Neural integration</span><span class="tag">Stress hormone reset</span><span class="tag">Muscle recovery</span><span class="tag">Parasympathetic activation</span></div>
+      <div class="blabel">How to Practice</div>
+      <ul class="steps">
+        <li><span class="sn">1</span>Lie on your back, legs comfortably apart, arms a few inches from your sides, palms facing up.</li>
+        <li><span class="sn">2</span>Close your eyes. Take one long conscious breath. Then let breathing go completely automatic.</li>
+        <li><span class="sn">3</span>Systematically release each body part: feet, calves, thighs, hips, belly, chest, arms, face, jaw.</li>
+        <li><span class="sn">4</span>Stay still for a minimum of 5 minutes — 10 is ideal. Let thoughts drift without pulling them back.</li>
+      </ul>
+      <div class="jbar"><span class="jl">Systems</span><span class="jn">Nervous System</span><span class="jn">Endocrine System</span><span class="jn">Fascia</span><span class="jn">Mind</span></div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <p>"The quieter you become, the more you are able to hear."</p>
+  <small>Practice daily &nbsp;·&nbsp; Listen to your body &nbsp;·&nbsp; Modify as needed &nbsp;·&nbsp; No pain, only sensation</small>
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1 });
+cards.forEach(c => io.observe(c));
+</script>
+</body>
+</html>
